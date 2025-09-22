@@ -34,6 +34,7 @@ const StudentForm: React.FC<StudentFormProps> = ({ onSubmit, initialData }) => {
     else if(students.some(student => student.fullName === form.fullName && student.fullName !== initialData?.fullName)) temp.fullName = "Tên sinh viên đã tồn tại"
 
     if(form.age === null || form.age === undefined || form.age === 0) temp.age = "Tuổi không được để trống"
+    else if(form.age < 0) temp.age = "Tuổi không hợp lệ"
 
     if(!form.dateOfBirth) temp.dateOfBirth = "Ngày sinh không được để trống"
     else if(new Date(form.dateOfBirth) > new Date()) temp.dateOfBirth = "Ngày sinh không hợp lệ"
